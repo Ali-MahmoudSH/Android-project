@@ -1,59 +1,72 @@
 package com.example.deliciousrecipes.adapters;
 
-import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.BaseAdapter;
+import android.widget.ImageView;
 import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 import com.example.deliciousrecipes.R;
-import java.util.ArrayList;
+import com.example.deliciousrecipes.models.Category;
 
-public class CategoryAdapter extends BaseAdapter {
+import java.util.List;
 
-    private final Activity context;
-    private final ArrayList<String> categories;
+public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.CategoryViewHolder> {
 
-    public CategoryAdapter(Activity context, ArrayList<String> categories) {
-        this.context = context;
+    public interface OnCategoryClickListener {
+        void onCategoryClick(Category category);
+    }
+
+    private final List<Category> categories;
+    private final OnCategoryClickListener listener;
+
+    public CategoryAdapter(List<Category> categories, OnCategoryClickListener listener) {
         this.categories = categories;
+        this.listener = listener;
+    }
+
+    @NonNull
+    @Override
+    public CategoryViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.category_item, parent, false);
+        return new CategoryViewHolder(itemView);
     }
 
     @Override
-    public int getCount() {
+    public void onBindViewHolder(@NonNull CategoryViewHolder holder, int position) {
+        Category category = categories.get(position);
+        holder.categoryName.setText(category.getName());
+
+        Glide.with(holder.itemView.getContext())
+                .load(category.getThumbnailUrl())
+                .placeholder(R.drawable.ic_launcher_background)
+                .centerCrop()
+                .into(holder.categoryImage);
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onCategoryClick(category);
+            }
+        });
+    }
+
+    @Override
+    public int getItemCount() {
         return categories.size();
     }
 
-    @Override
-    public Object getItem(int position) {
-        return categories.get(position);
-    }
+    static class CategoryViewHolder extends RecyclerView.ViewHolder {
+        TextView categoryName;
+        ImageView categoryImage;
 
-    @Override
-    public long getItemId(int position) {
-        return position;
-    }
+        CategoryViewHolder(@NonNull View itemView) {
+            super(itemView);
+            categoryName = itemView.findViewById(R.id.categoryName);
+            categoryImage = itemView.findViewById(R.id.categoryImage);
 
-    @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-
-        LayoutInflater inflater = context.getLayoutInflater();
-
-        View gridItem = convertView;
-
-        if (gridItem == null) {
-            gridItem = inflater.inflate(
-                    R.layout.category_item,
-                    parent,
-                    false
-            );
         }
-
-        TextView categoryName =
-                gridItem.findViewById(R.id.categoryName);
-
-        categoryName.setText(categories.get(position));
-
-        return gridItem;
     }
 }

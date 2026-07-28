@@ -2,17 +2,27 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="120dp"
-    android:gravity="center"
-    android:background="#FFFFFF"
-    android:padding="16dp">
+    android:layout_height="150dp"
+    android:layout_margin="8dp"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <ImageView
+        android:id="@+id/categoryImage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_background"/>
 
     <TextView
         android:id="@+id/categoryName"
-        android:textSize="18sp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="#222222"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:gravity="center"
+        android:padding="8dp"/>
 
 </LinearLayout>

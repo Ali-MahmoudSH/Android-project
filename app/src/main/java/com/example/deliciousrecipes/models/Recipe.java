@@ -1,28 +1,40 @@
 package com.example.deliciousrecipes.models;
 
-public class Recipe {
-    private final String title;
-    private final String description;
-    private final int image;
-    private String category;
+import java.util.ArrayList;
+import java.util.List;
 
-    public Recipe(String title, String description, int image) {
+public class Recipe {
+
+    private final String id;
+    private final String title;
+    private final String imageUrl;
+    private String description;
+    private String category;
+    private List<String> ingredients = new ArrayList<>();
+
+    public Recipe(String id, String title, String imageUrl) {
+        this.id = id;
         this.title = title;
-        this.description = description;
-        this.image = image;
+        this.imageUrl = imageUrl;
     }
 
-    public Recipe(String title, String description, int image, String category) {
+    public Recipe(String id, String title, String imageUrl, String category) {
+        this.id = id;
         this.title = title;
-        this.description = description;
-        this.image = image;
+        this.imageUrl = imageUrl;
         this.category = category;
     }
 
+    public String getId() { return id; }
     public String getTitle() { return title; }
+    public String getImageUrl() { return imageUrl; }
     public String getDescription() { return description; }
-    public int getImage() { return image; }
-    public String getCategory() {return category;}
+    public String getCategory() { return category; }
+
+    public void setDescription(String description) { this.description = description; }
+
+    public List<String> getIngredients() { return ingredients; }
+    public void setIngredients(List<String> ingredients) { this.ingredients = ingredients; }
 
     @Override
     public boolean equals(Object obj) {
@@ -30,6 +42,11 @@ public class Recipe {
         if (obj == null || getClass() != obj.getClass()) return false;
 
         Recipe recipe = (Recipe) obj;
-        return title.equals(recipe.title) && description.equals(recipe.description) && image == recipe.image;
+        return id != null && id.equals(recipe.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id != null ? id.hashCode() : 0;
     }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "28698563877",
+    "project_id": "delicious-recipes-26999",
+    "storage_bucket": "delicious-recipes-26999.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:28698563877:android:d0db72af3a29b2394e76cc",
+        "android_client_info": {
+          "package_name": "com.example.deliciousrecipes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACU-uQZtg-XifdCh7iJTwEUY7QbYXGZks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

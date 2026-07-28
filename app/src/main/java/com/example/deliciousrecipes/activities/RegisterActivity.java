@@ -1,6 +1,7 @@
 package com.example.deliciousrecipes.activities;
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -9,6 +10,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.deliciousrecipes.R;
+import com.example.deliciousrecipes.firebase.AuthManager;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -54,10 +56,25 @@ public class RegisterActivity extends AppCompatActivity {
                 return;
             }
 
-            Toast.makeText(RegisterActivity.this,
-                    "Account Created Successfully!",
-                    Toast.LENGTH_SHORT).show();
-            finish();
+            createAccountBtn.setEnabled(false);
+
+            AuthManager.register(name, email, password, new AuthManager.AuthCallback() {
+                @Override
+                public void onSuccess() {
+                    Toast.makeText(RegisterActivity.this,
+                            "Account Created Successfully!",
+                            Toast.LENGTH_SHORT).show();
+
+                    startActivity(new Intent(RegisterActivity.this, MainActivity.class));
+                    finishAffinity();
+                }
+
+                @Override
+                public void onError(String message) {
+                    createAccountBtn.setEnabled(true);
+                    Toast.makeText(RegisterActivity.this, message, Toast.LENGTH_LONG).show();
+                }
+            });
 
         });
 

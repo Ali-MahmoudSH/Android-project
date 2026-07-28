@@ -15,12 +15,36 @@
     <string name="categories">Categories</string>
     <string name="favorite">Favorite</string>
     <string name="my_favorites">My Favorites</string>
-    <string name="version">Version 1.0</string>
-    <string name="developer">Developed by Ali Mahmoud Abu Sharbean</string>
+    <string name="version">Version 2.0</string>
+    <string name="developer">Developed by Ali Mahmoud Abu Sharbein</string>
     <string name="major">Computer Systems Engineering</string>
-    <string name="about_app">About App</string>
     <string name="about">About</string>
     <string name="favorites">Favorites</string>
+    <string name="home">Home</string>
+    <string name="add_to_shopping_list">Add Ingredients to Shopping List</string>
+    <string name="your_notes">Your Notes &amp; Rating</string>
+    <string name="note_hint">Add a personal note about this recipe…</string>
+    <string name="save_note">Save Note</string>
+    <string name="shopping_list">Shopping List</string>
+    <string name="added_to_shopping_list">Added to Shopping List</string>
+    <string name="shopping_list_items_added">Added %1$d ingredient(s) to Shopping List</string>
+    <string name="no_ingredients_found">No ingredients found for this recipe</string>
+    <string name="shopping_list_add_error">Couldn\'t add ingredients to the database. Please try again.</string>
+    <string name="note_saved">Note saved</string>
+    <string name="rating_saved">Rating saved</string>
+    <string name="clear_checked">Clear Checked Items</string>
+    <string name="shopping_list_empty">Your shopping list is empty.\nAdd ingredients from a recipe!</string>
+    <string name="logout">Logout</string>
+    <string name="account">Account</string>
+    <string name="logged_in_as">Logged in as %1$s</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search recipes by name…</string>
+    <string name="search_prompt">Search for a recipe to get started</string>
+    <string name="no_results">No recipes found for \"%1$s\"</string>
+    <string name="display_name">Display Name</string>
+    <string name="update_name">Update Name</string>
+    <string name="name_updated">Name updated</string>
+
 </resources>
 
 
